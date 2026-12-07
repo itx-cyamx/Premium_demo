@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241b19">
+<title>Jet City Espresso | Milkshake Collection</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  background:#211a18;
+  overflow:hidden;
+}
+
+.ad{
+  height:100vh;
+  height:100dvh;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  background:#e8d8c4;
+  transition:background 1s ease;
+  isolation:isolate;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease, visibility 1s;
+}
+
+.scene.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* Atmospheric photo background */
+.backdrop{
+  position:absolute;
+  inset:-20px;
+  width:calc(100% + 40px);
+  height:calc(100% + 40px);
+  object-fit:cover;
+  filter:blur(20px) brightness(.48);
+  transform:scale(1.1);
+}
+
+.tint{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(20,14,12,.38),
+    transparent 28%,
+    transparent 65%,
+    rgba(15,10,9,.65)
+  );
+  z-index:1;
+}
+
+/* Brand */
+.brand{
+  position:absolute;
+  top:30px;
+  left:25px;
+  z-index:8;
+  color:#fff8eb;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-shadow:0 2px 10px #0008;
+}
+
+.brand small{
+  display:block;
+  margin-top:6px;
+  font-size:8px;
+  letter-spacing:4px;
+  opacity:.8;
+}
+
+/* Flavour typography */
+.flavour-bg{
+  position:absolute;
+  z-index:2;
+  top:19%;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-family:Arial,sans-serif;
+  font-weight:900;
+  font-size:clamp(45px,11vw,100px);
+  line-height:.9;
+  letter-spacing:-4px;
+  color:rgba(255,255,255,.10);
+  -webkit-text-stroke:1.5px rgba(255,255,255,.72);
+  text-shadow:0 5px 25px rgba(0,0,0,.1);
+  animation:floatText 5s ease-in-out infinite;
+}
+
+/* Real product photograph */
+.product-photo{
+  position:absolute;
+  z-index:3;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  padding:75px 8px 85px;
+  animation:photoIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));
+}
+
+/* Bottom product details */
+.details{
+  position:absolute;
+  z-index:7;
+  bottom:55px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#fff8ed;
+  padding:0 15px;
+  text-shadow:0 2px 12px #000;
+}
+
+.details .eyebrow{
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-bottom:9px;
+}
+
+.details h2{
+  font-size:clamp(25px,7vw,42px);
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+.details p{
+  margin-top:9px;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* Scene counter and controls */
+.counter{
+  position:absolute;
+  z-index:10;
+  top:34px;
+  right:25px;
+  color:white;
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+}
+
+.controls{
+  position:absolute;
+  z-index:12;
+  bottom:16px;
+  right:18px;
+  display:flex;
+  gap:8px;
+}
+
+.controls button{
+  border:1px solid #ffffff75;
+  background:#211a18a8;
+  color:white;
+  padding:9px 13px;
+  border-radius:25px;
+  font-size:10px;
+}
+
+.dots{
+  position:absolute;
+  z-index:10;
+  bottom:23px;
+  left:20px;
+  display:flex;
+  gap:6px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ffffff65;
+}
+
+.dot.active{
+  width:23px;
+  border-radius:10px;
+  background:white;
+}
+
+@keyframes photoIn{
+  from{opacity:0;transform:scale(1.06)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes floatText{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+@media(max-width:480px){
+  .product-photo{
+    padding:65px 0 90px;
+  }
+  .flavour-bg{
+    top:22%;
+    letter-spacing:-3px;
+  }
+  .details{
+    bottom:65px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ad" id="ad">
+
+  <div class="brand">
+    JET CITY ESPRESSO
+    <small>THE SHAKE COLLECTION</small>
+  </div>
+
+  <div class="counter" id="counter">01 / 06</div>
+
+  <!-- VANILLA -->
+  <section class="scene active">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1734747643067-6d4e0f705a00?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">VANILLA<br>MILKSHAKE</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1734747643067-6d4e0f705a00?auto=format&fit=crop&w=1200&q=90"
+      alt="Vanilla milkshake in a glass">
+    <div class="details">
+      <div class="eyebrow">01 · THE CLASSIC</div>
+      <h2>Vanilla Milkshake</h2>
+      <p>CREAMY · SMOOTH · TIMELESS</p>
+    </div>
+  </section>
+
+  <!-- STRAWBERRY -->
+  <section class="scene">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1648178628415-b410fc1d58bc?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">STRAWBERRY<br>SHAKE</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1648178628415-b410fc1d58bc?auto=format&fit=crop&w=1200&q=90"
+      alt="Strawberry milkshake with strawberries">
+    <div class="details">
+      <div class="eyebrow">02 · THE FRUITY ONE</div>
+      <h2>Strawberry Shake</h2>
+      <p>SWEET · FRESH · DELIGHTFUL</p>
+    </div>
+  </section>
+
+  <!-- CHOCOLATE -->
+  <section class="scene">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1653085315536-1379bc836161?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">CHOCOLATE<br>BLISS</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1653085315536-1379bc836161?auto=format&fit=crop&w=1200&q=90"
+      alt="Chocolate shake">
+    <div class="details">
+      <div class="eyebrow">03 · THE CHOCO FIX</div>
+      <h2>Chocolate Shake</h2>
+      <p>RICH · DECADENT · INDULGENT</p>
+    </div>
+  </section>
+
+  <!-- OREO -->
+  <section class="scene">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1648999599232-fd999a6b1d91?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">OREO<br>OVERLOAD</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1648999599232-fd999a6b1d91?auto=format&fit=crop&w=1200&q=90"
+      alt="Creamy chocolate cookie dessert">
+    <div class="details">
+      <div class="eyebrow">04 · THE COOKIE CRUSH</div>
+      <h2>Oreo Shake</h2>
+      <p>CRUNCHY · CREAMY · IRRESISTIBLE</p>
+    </div>
+  </section>
+
+  <!-- MANGO -->
+  <section class="scene">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">MANGO<br>MAGIC</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=1200&q=90"
+      alt="Mango smoothie in a glass">
+    <div class="details">
+      <div class="eyebrow">05 · THE TROPICAL ONE</div>
+      <h2>Mango Shake</h2>
+      <p>JUICY · SUNNY · REFRESHING</p>
+    </div>
+  </section>
+
+  <!-- BLUEBERRY -->
+  <section class="scene">
+    <img class="backdrop"
+      src="https://images.unsplash.com/photo-1501435544023-df4e0c503ae2?auto=format&fit=crop&w=1200&q=85"
+      alt="">
+    <div class="tint"></div>
+    <div class="flavour-bg">BLUEBERRY<br>BLISS</div>
+    <img class="product-photo"
+      src="https://images.unsplash.com/photo-1501435544023-df4e0c503ae2?auto=format&fit=crop&w=1200&q=90"
+      alt="Berry drink in glasses">
+    <div class="details">
+      <div class="eyebrow">06 · THE BERRY SPECIAL</div>
+      <h2>Blueberry Shake</h2>
+      <p>BERRYLICIOUS · COOL · LOVELY</p>
+    </div>
+  </section>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="controls">
+    <button onclick="previous()">← PREV</button>
+    <button onclick="togglePlay()" id="play">PAUSE</button>
+    <button onclick="next()">NEXT →</button>
+  </div>
+
+</div>
+
+<script>
+const scenes = [...document.querySelectorAll(".scene")];
+const ad = document.getElementById("ad");
+const counter = document.getElementById("counter");
+const dots = document.getElementById("dots");
+const playButton = document.getElementById("play");
+
+let current = 0;
+let timer;
+let playing = true;
+
+scenes.forEach((_, i) => {
+  const dot = document.createElement("div");
+  dot.className = "dot" + (i === 0 ? " active" : "");
+  dots.appendChild(dot);
+});
+
+const allDots = [...dots.children];
+
+function show(index) {
+  current = (index + scenes.length) % scenes.length;
+
+  scenes.forEach((scene, i) => {
+    scene.classList.toggle("active", i === current);
+  });
+
+  allDots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === current);
+  });
+
+  counter.textContent =
+    String(current + 1).padStart(2, "0") +
+    " / " +
+    String(scenes.length).padStart(2, "0");
+}
+
+function next() {
+  show(current + 1);
+  resetTimer();
+}
+
+function previous() {
+  show(current - 1);
+  resetTimer();
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  if (playing) {
+    timer = setInterval(() => show(current + 1), 4500);
+  }
+}
+
+function togglePlay() {
+  playing = !playing;
+  playButton.textContent = playing ? "PAUSE" : "PLAY";
+  resetTimer();
+}
+
+resetTimer();
+</script>
+
+</body>
+</html>
